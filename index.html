@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NADIN S — Futuristic Interactive Portfolio | Computer Science and Business Systems Engineering Student specializing in Web Development, Data Analytics, and AI." />
+  <title>NADIN S // FUTURISTIC PORTFOLIO</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js, GSAP & ScrollTrigger, Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="loading">
+
+  <!-- Custom Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-grid"></div>
+    <div class="preloader-core">
+      <div class="preloader-ring"></div>
+      <div class="preloader-ring preloader-ring--inner"></div>
+      <div class="preloader-hud">
+        <span class="mono-tag preloader-status" id="preloader-status">INITIALIZING NADIN.EXE...</span>
+        <div class="preloader-bar-track">
+          <div class="preloader-bar-fill" id="preloader-bar"></div>
+        </div>
+        <div class="preloader-meta">
+          <span class="mono-tag">SYS.VER // CSBS.CORE</span>
+          <span class="mono-tag" id="preloader-percent">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Transition Curtain -->
+  <div id="page-transition" class="page-transition" aria-hidden="true">
+    <div class="transition-scanline"></div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- Custom Interactive Cursor (Desktop Only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Interactive 3D WebGL Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Easter Egg Overdrive Banner -->
+  <div id="overdrive-toast" class="overdrive-toast" role="status" aria-live="polite">
+    <i data-lucide="zap"></i>
+    <span>HYPERCORE OVERDRIVE ACTIVATED // NADIN.EXE UNLOCKED</span>
+  </div>
+
+  <!-- Animated Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <button type="button" class="brand-logo magnetic" id="brand-logo" aria-label="NADIN logo — click five times for a surprise" data-cursor="text">
+        <span class="brand-bracket">[</span>
+        <span class="brand-text">NADIN</span>
+        <span class="brand-dot">.S</span>
+        <span class="brand-bracket">]</span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="nav-link magnetic" data-cursor="button"><span class="nav-num">01</span>CORE</a></li>
+        <li><a href="#profile" class="nav-link magnetic" data-cursor="button"><span class="nav-num">02</span>PROFILE</a></li>
+        <li><a href="#about" class="nav-link magnetic" data-cursor="button"><span class="nav-num">03</span>ABOUT</a></li>
+        <li><a href="#skills" class="nav-link magnetic" data-cursor="button"><span class="nav-num">04</span>SKILLS</a></li>
+        <li><a href="#projects" class="nav-link magnetic" data-cursor="button"><span class="nav-num">05</span>PROJECTS</a></li>
+        <li><a href="#contact" class="nav-link magnetic" data-cursor="button"><span class="nav-num">06</span>CONTACT</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="sys-online-pill" title="System Status">
+          <span class="pulse-dot"></span>
+          <span class="mono-tag">ONLINE</span>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Responsive Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-header">
+        <span class="mono-tag">NAVIGATION // MATRIX</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close Menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#hero" class="mobile-nav-link"><span>01 //</span> CORE</a></li>
+        <li><a href="#profile" class="mobile-nav-link"><span>02 //</span> PROFILE</a></li>
+        <li><a href="#about" class="mobile-nav-link"><span>03 //</span> ABOUT</a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span>04 //</span> SKILLS</a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span>05 //</span> PROJECTS</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span>06 //</span> CONTACT</a></li>
+      </ul>
+      <div class="mobile-drawer-footer mono-tag">
+        CREATIVE SYSTEM ONLINE // TAMIL NADU, IN
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- 1. CINEMATIC HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-split">
+        <div class="hero-grid">
+          <div class="hero-telemetry">
+            <div class="telemetry-badge">
+              <span class="pulse-dot"></span>
+              <span class="mono-tag">INITIALIZING NADIN.EXE...</span>
+            </div>
+            <div class="telemetry-badge telemetry-badge--cyan">
+              <i data-lucide="cpu"></i>
+              <span class="mono-tag">CREATIVE SYSTEM ONLINE</span>
+            </div>
+          </div>
+
+          <div class="hero-title-wrap" data-parallax="0.04">
+            <p class="hero-eyebrow mono-tag" data-cursor="text">COMPUTER SCIENCE AND BUSINESS SYSTEMS ENGINEERING STUDENT</p>
+            <h1 class="hero-title" aria-label="NADIN S" data-cursor="text">
+              <span class="hero-word">
+                <span class="char">N</span><span class="char">A</span><span class="char">D</span><span class="char">I</span><span class="char">N</span>
+              </span>
+              <span class="hero-word hero-word--accent">
+                <span class="char">S</span>
+              </span>
+            </h1>
+            <p class="hero-subtitle" data-cursor="text">
+              Architecting <span class="text-cyan">futuristic web interfaces</span>, <span class="text-violet">data-driven systems</span>, and <span class="text-silver">intelligent digital experiences</span>.
+            </p>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-cyber btn-cyber--primary magnetic ripple-target" data-cursor="button">
+              <span class="btn-cyber-bg"></span>
+              <span class="btn-cyber-content">
+                <span>EXPLORE PROJECTS</span>
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </a>
+            <a href="#profile" class="btn-cyber btn-cyber--ghost magnetic ripple-target" data-cursor="button">
+              <span class="btn-cyber-content">
+                <span>ACCESS PROFILE ID</span>
+                <i data-lucide="scan-face"></i>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-scroll-indicator" aria-hidden="true">
+            <span class="mono-tag">SCROLL TO INITIALIZE</span>
+            <div class="scroll-line"></div>
+          </div>
+        </div>
+
+        <!-- Hero Portrait Frame (Uses assets/images/nadin-profile.png when uploaded) -->
+        <div class="hero-portrait-col">
+          <div class="portrait-frame portrait-frame--hero tilt-card ripple-target" data-cursor="explore">
+            <div class="portrait-ring"></div>
+            <div class="portrait-inner">
+              <img src="assets/images/nadin-profile.png" alt="NADIN S Portrait" class="profile-photo-img" data-photo-slot />
+              <div class="photo-placeholder" hidden>
+                <i data-lucide="user-check"></i>
+                <span class="mono-tag">PROFILE PHOTO PLACEHOLDER</span>
+                <small class="mono-tag">Upload assets/images/nadin-profile.png</small>
+              </div>
+            </div>
+            <div class="portrait-hud mono-tag">
+              <span>NADIN S // CSBS</span>
+              <span class="text-cyan">VERIFIED ID</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 3D PROFILE CARD -->
+    <section id="profile" class="section profile-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">02 // IDENTITY MATRIX</span>
+          <h2 class="section-title" data-cursor="text">DIGITAL <span class="text-gradient">PROFILE</span></h2>
+          <p class="section-desc">Interactive 3D holographic credential. Hover to tilt, click or tap to flip and inspect telemetry.</p>
+        </div>
+
+        <div class="profile-stage">
+          <div class="profile-card-wrapper tilt-card" id="profile-card-wrapper" tabindex="0" role="button" aria-pressed="false" aria-label="Interactive 3D Profile Card — click or tap to flip" data-cursor="explore">
+            <div class="profile-card-inner" id="profile-card-inner">
+
+              <!-- Front Face -->
+              <div class="profile-face profile-face--front">
+                <div class="neon-border-glow"></div>
+                <div class="holo-sheen"></div>
+                <div class="card-top-bar">
+                  <span class="mono-tag">ID // CSBS-ENG</span>
+                  <span class="status-chip"><span class="pulse-dot"></span>ACTIVE</span>
+                </div>
+
+                <div class="avatar-core">
+                  <div class="avatar-orbit"></div>
+                  <div class="avatar-orbit avatar-orbit--reverse"></div>
+                  <div class="avatar-photo-ring">
+                    <img src="assets/images/nadin-profile.png" alt="NADIN S" class="profile-photo-img" data-photo-slot />
+                    <div class="photo-placeholder photo-placeholder--compact" hidden>
+                      <span>NS</span>
+                      <small class="mono-tag">NO PHOTO</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-front-info">
+                  <h3 class="profile-name">NADIN S</h3>
+                  <p class="profile-role">Computer Science and Business Systems Engineering Student</p>
+                  <div class="profile-tags">
+                    <span>Web Dev</span>
+                    <span>Data Analytics</span>
+                    <span>AI</span>
+                  </div>
+                </div>
+
+                <div class="card-bottom-bar">
+                  <span class="mono-tag">TAMIL NADU, INDIA</span>
+                  <span class="flip-hint mono-tag">
+                    <i data-lucide="rotate-cw"></i> FLIP CARD
+                  </span>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="profile-face profile-face--back">
+                <div class="neon-border-glow"></div>
+                <div class="card-top-bar">
+                  <span class="mono-tag">TELEMETRY // VERIFIED</span>
+                  <span class="flip-hint mono-tag"><i data-lucide="rotate-ccw"></i> FRONT</span>
+                </div>
+
+                <div class="profile-specs">
+                  <div class="spec-row">
+                    <span class="spec-label mono-tag">NAME</span>
+                    <span class="spec-value">NADIN S</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label mono-tag">EDUCATION</span>
+                    <span class="spec-value">Computer Science and Business Systems Engineering Student</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label mono-tag">FOCUS</span>
+                    <span class="spec-value">Web Development, Data Analytics, AI</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label mono-tag">STATUS</span>
+                    <span class="spec-value text-cyan">Learning &amp; Building</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-label mono-tag">LOCATION</span>
+                    <span class="spec-value">Tamil Nadu, India</span>
+                  </div>
+                </div>
+
+                <div class="card-bottom-bar">
+                  <span class="mono-tag">SYS // CREATIVE_ONLINE</span>
+                  <a href="#contact" class="mini-connect-link" data-cursor="button">CONNECT ↗</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT ME (CINEMATIC + PORTRAIT + TIMELINE) -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">03 // SYSTEM BIOGRAPHY</span>
+          <h2 class="section-title" data-cursor="text">ABOUT <span class="text-gradient">NADIN</span></h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-statement-card glass-panel reveal-block">
+            <div class="panel-corner panel-corner--tl"></div>
+            <div class="panel-corner panel-corner--br"></div>
+
+            <div class="about-identity-row">
+              <div class="portrait-frame portrait-frame--about tilt-card ripple-target" data-cursor="explore">
+                <div class="portrait-inner">
+                  <img src="assets/images/nadin-profile.png" alt="NADIN S" class="profile-photo-img" data-photo-slot />
+                  <div class="photo-placeholder photo-placeholder--compact" hidden>
+                    <i data-lucide="user"></i>
+                    <span class="mono-tag">UPLOAD PHOTO</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span class="mono-tag text-cyan">// CORE DIRECTIVE</span>
+                <h3 class="about-name-heading">NADIN S</h3>
+                <p class="mono-tag">CSBS ENGINEERING STUDENT</p>
+              </div>
+            </div>
+
+            <p class="about-lead" data-cursor="text">
+              "I'm Nadin S, a Computer Science and Business Systems engineering student passionate about technology, creative problem-solving, and building innovative digital experiences."
+            </p>
+            <div class="about-metrics">
+              <div class="metric-box">
+                <span class="metric-val">CSBS</span>
+                <span class="metric-key mono-tag">ENGINEERING</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">WEB · DATA · AI</span>
+                <span class="metric-key mono-tag">CORE FOCUS</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">TAMIL NADU</span>
+                <span class="metric-key mono-tag">INDIA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-wrap">
+            <div class="timeline-track">
+              <div class="timeline-progress" id="timeline-progress"></div>
+            </div>
+
+            <article class="timeline-item glass-panel ripple-target" tabindex="0">
+              <div class="timeline-node"></div>
+              <span class="timeline-phase mono-tag">PHASE // FOUNDATION</span>
+              <h3>Core Computing &amp; Logic</h3>
+              <p>Built a strong engineering base in structured programming with C, algorithmic thinking, and foundational web markup.</p>
+            </article>
+
+            <article class="timeline-item glass-panel ripple-target" tabindex="0">
+              <div class="timeline-node"></div>
+              <span class="timeline-phase mono-tag">PHASE // CSBS SYNERGY</span>
+              <h3>Systems, Web &amp; Business Logic</h3>
+              <p>Bridging Computer Science with Business Systems—combining HTML, CSS, JavaScript, and Python with analytical decision-making.</p>
+            </article>
+
+            <article class="timeline-item glass-panel ripple-target" tabindex="0">
+              <div class="timeline-node"></div>
+              <span class="timeline-phase mono-tag">PHASE // CURRENT TRAJECTORY</span>
+              <h3>Data Analytics, AI &amp; Interactive Web</h3>
+              <p>Actively learning and building interactive web experiences, Excel &amp; Python data workflows, and exploring AI-driven concepts.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SKILLS (CLICKABLE & TOUCH-RESPONSIVE MODAL CARDS) -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">04 // TECHNICAL ARSENAL</span>
+          <h2 class="section-title" data-cursor="text">CORE <span class="text-gradient">SKILLS</span></h2>
+          <p class="section-desc">Click or tap any skill module to open its interactive dossier with concepts, real-world usage, and beginner examples.</p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <div class="skill-card tilt-card ripple-target" data-skill="c" tabindex="0" role="button" aria-label="Inspect C Programming skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="terminal"></i></div>
+              <h3 class="skill-name">C Programming</h3>
+              <p class="skill-detail">Memory-aware logic, pointers, structured algorithms, and low-level problem solving.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="html" tabindex="0" role="button" aria-label="Inspect HTML skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="code-2"></i></div>
+              <h3 class="skill-name">HTML</h3>
+              <p class="skill-detail">Semantic document architecture, accessibility-first markup, and modern web standards.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="css" tabindex="0" role="button" aria-label="Inspect CSS skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="sparkles"></i></div>
+              <h3 class="skill-name">CSS</h3>
+              <p class="skill-detail">3D transforms, custom properties, responsive grids, glassmorphism, and fluid motion.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="javascript" tabindex="0" role="button" aria-label="Inspect JavaScript skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="braces"></i></div>
+              <h3 class="skill-name">JavaScript</h3>
+              <p class="skill-detail">Interactive DOM systems, async APIs, WebGL/GSAP orchestration, and client logic.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="python" tabindex="0" role="button" aria-label="Inspect Python skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="bot"></i></div>
+              <h3 class="skill-name">Python</h3>
+              <p class="skill-detail">Scripting, data manipulation, automation workflows, and foundational AI exploration.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="excel" tabindex="0" role="button" aria-label="Inspect Excel skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="table-2"></i></div>
+              <h3 class="skill-name">Excel</h3>
+              <p class="skill-detail">Structured spreadsheets, formulas, pivot analysis, and business reporting models.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="analytics" tabindex="0" role="button" aria-label="Inspect Data Analytics skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="bar-chart-3"></i></div>
+              <h3 class="skill-name">Data Analytics</h3>
+              <p class="skill-detail">Turning raw datasets into clear patterns, visual KPIs, and actionable insights.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+
+          <div class="skill-card tilt-card ripple-target" data-skill="git" tabindex="0" role="button" aria-label="Inspect Git and GitHub skill details" data-cursor="view">
+            <div class="skill-card-inner">
+              <div class="skill-icon-wrap"><i data-lucide="git-branch"></i></div>
+              <h3 class="skill-name">Git &amp; GitHub</h3>
+              <p class="skill-detail">Version control, branching workflows, clean commits, and collaborative repositories.</p>
+              <span class="skill-tag mono-tag">INSPECT MODULE ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REAL GITHUB PROJECT SHOWCASE -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="projects-header-row">
+          <div class="section-header">
+            <span class="section-index mono-tag">05 // LIVE GITHUB REPOSITORIES</span>
+            <h2 class="section-title" data-cursor="text">GITHUB <span class="text-gradient">PROJECTS</span></h2>
+            <p class="section-desc">Live public repositories fetched directly from GitHub (<span class="text-cyan">@Nadin-S-08</span>). Click any repository to inspect its README and details.</p>
+          </div>
+          <a href="https://github.com/Nadin-S-08" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber--ghost magnetic ripple-target follow-github-btn" data-cursor="button">
+            <span class="btn-cyber-content">
+              <i data-lucide="github"></i>
+              <span>FOLLOW ME ON GITHUB</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="projects-grid" id="github-projects-grid">
+          <div class="github-status-card glass-panel">
+            <span class="pulse-dot"></span>
+            <span class="mono-tag">FETCHING PUBLIC REPOSITORIES FROM GITHUB API (@Nadin-S-08)...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SOCIAL PROFILE MATRIX -->
+    <section id="social" class="section social-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">06 // NETWORK NODES</span>
+          <h2 class="section-title" data-cursor="text">SOCIAL <span class="text-gradient">PROFILES</span></h2>
+          <p class="section-desc">Connect directly across code repositories, professional networks, and Gmail.</p>
+        </div>
+
+        <div class="social-showcase-grid">
+          <a href="https://github.com/Nadin-S-08" target="_blank" rel="noopener noreferrer" class="social-showcase-card glass-panel tilt-card ripple-target" data-cursor="button">
+            <div class="social-showcase-icon"><i data-lucide="github"></i></div>
+            <span class="mono-tag text-cyan">CODE REPOSITORY</span>
+            <h3>GitHub</h3>
+            <p class="mono-tag">@Nadin-S-08</p>
+            <span class="btn-cyber btn-cyber--ghost btn-sm">
+              <span class="btn-cyber-content">FOLLOW ME ON GITHUB <i data-lucide="arrow-up-right"></i></span>
+            </span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/nadin-s-8058003a4/" target="_blank" rel="noopener noreferrer" class="social-showcase-card glass-panel tilt-card ripple-target" data-cursor="button">
+            <div class="social-showcase-icon social-showcase-icon--violet"><i data-lucide="linkedin"></i></div>
+            <span class="mono-tag text-violet">PROFESSIONAL NETWORK</span>
+            <h3>LinkedIn</h3>
+            <p class="mono-tag">in/nadin-s-8058003a4</p>
+            <span class="btn-cyber btn-cyber--ghost btn-sm">
+              <span class="btn-cyber-content">CONNECT ON LINKEDIN <i data-lucide="arrow-up-right"></i></span>
+            </span>
+          </a>
+
+          <a href="mailto:nadinsaravanan@gmail.com" class="social-showcase-card glass-panel tilt-card ripple-target" data-cursor="button">
+            <div class="social-showcase-icon"><i data-lucide="mail"></i></div>
+            <span class="mono-tag text-cyan">DIRECT INBOX</span>
+            <h3>Gmail</h3>
+            <p class="mono-tag">nadinsaravanan@gmail.com</p>
+            <span class="btn-cyber btn-cyber--ghost btn-sm">
+              <span class="btn-cyber-content">EMAIL DIRECTLY <i data-lucide="arrow-up-right"></i></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GMAIL CONTACT INTEGRATION -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">07 // TRANSMISSION UPLINK</span>
+          <h2 class="section-title" data-cursor="text">INITIATE <span class="text-gradient">CONTACT</span></h2>
+          <p class="section-desc">Send a direct message to <strong class="text-cyan">nadinsaravanan@gmail.com</strong> via EmailJS or open your mail client directly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Info & Socials -->
+          <div class="contact-info glass-panel">
+            <span class="mono-tag text-cyan">// DIRECT CHANNELS</span>
+            <h3>Let's Build Something Extraordinary</h3>
+            <p>Whether it's a collaboration, web project, data analytics idea, or engineering conversation—reach out directly.</p>
+
+            <div class="social-links-list">
+              <a href="mailto:nadinsaravanan@gmail.com" id="social-gmail" class="social-card magnetic ripple-target" data-cursor="button">
+                <div class="social-icon"><i data-lucide="mail"></i></div>
+                <div class="social-text">
+                  <span class="mono-tag">DIRECT GMAIL</span>
+                  <strong id="display-gmail">nadinsaravanan@gmail.com</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="social-arrow"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/in/nadin-s-8058003a4/" target="_blank" rel="noopener noreferrer" id="social-linkedin" class="social-card magnetic ripple-target" data-cursor="button">
+                <div class="social-icon"><i data-lucide="linkedin"></i></div>
+                <div class="social-text">
+                  <span class="mono-tag">CONNECT ON LINKEDIN</span>
+                  <strong>linkedin.com/in/nadin-s-8058003a4</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="social-arrow"></i>
+              </a>
+
+              <a href="https://github.com/Nadin-S-08" target="_blank" rel="noopener noreferrer" id="social-github" class="social-card magnetic ripple-target" data-cursor="button">
+                <div class="social-icon"><i data-lucide="github"></i></div>
+                <div class="social-text">
+                  <span class="mono-tag">GITHUB</span>
+                  <strong>github.com/Nadin-S-08</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="social-arrow"></i>
+              </a>
+            </div>
+
+            <a href="mailto:nadinsaravanan@gmail.com" class="btn-cyber btn-cyber--ghost direct-gmail-btn magnetic ripple-target" data-cursor="button">
+              <span class="btn-cyber-content">
+                <i data-lucide="send"></i>
+                <span>OPEN GMAIL APP (MAILTO)</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Right Form -->
+          <div class="contact-form-wrap glass-panel">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name" class="mono-tag">FULL NAME *</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Enter your full name" required autocomplete="name" />
+                  <span class="field-error" id="error-name"></span>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email" class="mono-tag">EMAIL ADDRESS *</label>
+                  <input type="email" id="contact-email" name="email" placeholder="you@domain.com" required autocomplete="email" />
+                  <span class="field-error" id="error-email"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="mono-tag">SUBJECT *</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="Project inquiry / Collaboration" required />
+                <span class="field-error" id="error-subject"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="mono-tag">MESSAGE *</label>
+                <textarea id="contact-message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+                <span class="field-error" id="error-message"></span>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn-cyber btn-cyber--primary btn-submit magnetic ripple-target" data-cursor="button">
+                <span class="btn-cyber-bg"></span>
+                <span class="btn-cyber-content" id="submit-btn-content">
+                  <span>SEND MESSAGE ↗</span>
+                </span>
+              </button>
+
+              <!-- Form Delivery Feedback -->
+              <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden>
+                <div class="feedback-icon" id="feedback-icon"></div>
+                <div class="feedback-body">
+                  <strong id="feedback-title"></strong>
+                  <p id="feedback-detail"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Skill Details Modal -->
+  <div id="skill-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title" hidden>
+    <div class="modal-backdrop" id="skill-modal-backdrop"></div>
+    <div class="modal-container glass-panel">
+      <button type="button" class="modal-close" id="skill-modal-close" aria-label="Close Skill Modal" data-cursor="button">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-header">
+        <span class="modal-status mono-tag project-badge--completed" id="skill-modal-tag"></span>
+        <h3 class="modal-title" id="skill-modal-title"></h3>
+        <p class="modal-subtitle mono-tag" id="skill-modal-subtitle"></p>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description" id="skill-modal-description"></p>
+
+        <div class="modal-section">
+          <h4 class="mono-tag">REAL-WORLD APPLICATIONS</h4>
+          <ul class="modal-features" id="skill-modal-apps"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="mono-tag">IMPORTANT CONCEPTS</h4>
+          <div class="modal-stack" id="skill-modal-concepts"></div>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="mono-tag">BEGINNER-FRIENDLY EXAMPLE</h4>
+          <pre class="skill-code-block"><code id="skill-modal-example"></code></pre>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="mono-tag">PRACTICAL USAGE &amp; SOFTWARE DEVELOPMENT IMPACT</h4>
+          <p class="modal-description" id="skill-modal-usage"></p>
+          <p class="modal-description" id="skill-modal-impact"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="mono-tag">SKILL DOSSIER // NADIN S</span>
+        <button type="button" class="btn-cyber btn-cyber--ghost" id="skill-modal-done" data-cursor="button">
+          <span class="btn-cyber-content">CLOSE SKILL</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Project Details Modal -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-container glass-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close Project Modal" data-cursor="button">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-header">
+        <span class="modal-status mono-tag project-badge--completed" id="modal-status"></span>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-subtitle mono-tag" id="modal-subtitle"></p>
+      </div>
+      <div class="modal-body">
+        <div id="modal-screenshot-wrap" class="modal-screenshot-wrap" hidden>
+          <img id="modal-screenshot" src="" alt="Repository Preview" />
+        </div>
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-section">
+          <h4 class="mono-tag">REPOSITORY STATS &amp; METADATA</h4>
+          <div class="modal-stack" id="modal-stats"></div>
+        </div>
+        <div class="modal-section">
+          <h4 class="mono-tag">README OVERVIEW</h4>
+          <div class="readme-box" id="modal-readme">Loading README...</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-links">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="modal-github-link" class="btn-cyber btn-cyber--primary" data-cursor="button">
+            <span class="btn-cyber-content"><i data-lucide="github"></i> VIEW ON GITHUB</span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="modal-demo-link" class="btn-cyber btn-cyber--ghost" hidden data-cursor="button">
+            <span class="btn-cyber-content"><i data-lucide="external-link"></i> LIVE DEMO</span>
+          </a>
+        </div>
+        <button type="button" class="btn-cyber btn-cyber--ghost" id="modal-done-btn" data-cursor="button">
+          <span class="btn-cyber-content">CLOSE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top magnetic ripple-target" aria-label="Back to top" data-cursor="button">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Animated Footer -->
+  <footer class="site-footer">
+    <div class="footer-glow-line"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-text">NADIN</span><span class="brand-dot">.S</span>
+        <p class="mono-tag">CSBS ENGINEERING PORTFOLIO // TAMIL NADU, INDIA</p>
+      </div>
+      <div class="footer-socials mono-tag">
+        <a href="https://github.com/Nadin-S-08" target="_blank" rel="noopener noreferrer" data-cursor="button">GITHUB</a>
+        <span class="separator">//</span>
+        <a href="https://www.linkedin.com/in/nadin-s-8058003a4/" target="_blank" rel="noopener noreferrer" data-cursor="button">LINKEDIN</a>
+        <span class="separator">//</span>
+        <a href="mailto:nadinsaravanan@gmail.com" data-cursor="button">GMAIL</a>
+      </div>
+      <div class="footer-status mono-tag">
+        <span>CREATIVE SYSTEM ONLINE</span>
+        <span class="separator">//</span>
+        <span id="footer-clock">00:00:00</span>
+      </div>
+      <div class="footer-copy mono-tag">
+        &copy; <span id="footer-year">2026</span> NADIN S. ALL RIGHTS RESERVED.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js" defer></script>
+  <script src="js/three-bg.js" defer></script>
+  <script src="js/cursor.js" defer></script>
+  <script src="js/skills-data.js" defer></script>
+  <script src="js/github-projects.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
